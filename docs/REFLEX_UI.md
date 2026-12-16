@@ -28,6 +28,13 @@ flowchart LR
 
 ## Run it locally (Windows, VS Code)
 
+Reflex builds its web page with **Node.js 22.22 or newer**. Install it once (then restart VS Code):
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+node --version   # should print v22.22 or higher
+```
+
 Open a terminal in the `HydroSight` folder (the one with `rxconfig.py`):
 
 ```powershell
@@ -47,7 +54,9 @@ When it prints `App running at: http://localhost:3000/`, open that link.
 
 | Problem | Fix |
 |---------|-----|
-| `reflex` is not recognised | The virtual environment is not active. Run `.venv\Scripts\Activate.ps1` first. |
+| `reflex` is not recognised | Run `pip install -r requirements.txt` with the virtual environment active (`.venv\Scripts\Activate.ps1`). |
+| `Reflex requires node version 22.22.0 or higher` | Install Node.js LTS (see above), close and reopen VS Code, then run `reflex run` again. |
+| `REFLEX_SECRET_KEY is not set` warning | Harmless for local use: browser sessions just reset when the server restarts. |
 | Port 3000 or 8000 already in use | `reflex run --frontend-port 3001 --backend-port 8001` |
 | Strange build errors after upgrading | Delete the generated `.web` folder and run `reflex run` again. |
 | PowerShell blocks `Activate.ps1` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then try again. |
