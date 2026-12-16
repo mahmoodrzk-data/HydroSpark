@@ -1,0 +1,6 @@
+# HydroSight - Python 3.10 or newer
+# Core backend (src/) and the CLI use only the Python standard library.
+streamlit>=1.50
+pandas>=2.0
+plotly>=6.0
+pytest>=8.0

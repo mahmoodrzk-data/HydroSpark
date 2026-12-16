@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated reports (re-create any time from the CLI or dashboard)
+exports/*
+!exports/.gitkeep
+
+# Local database: rebuilt automatically from src/seed_data.py on first launch
+data/*.db
+data/*.db-journal
+!data/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
