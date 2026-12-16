@@ -1,0 +1,175 @@
+/* HydroSight "Apple Bento" design tokens.
+   Light mode is the default; Reflex adds the `dark` class to <html> in dark mode. */
+:root {
+  --hs-bg: #F5F5F7;
+  --hs-card: #FFFFFF;
+  --hs-card-hover: #FFFFFF;
+  --hs-elevated: #FFFFFF;
+  --hs-text: #1D1D1F;
+  --hs-muted: #86868B;
+  --hs-hairline: rgba(0, 0, 0, 0.06);
+  --hs-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  --hs-shadow-hover: 0 10px 36px rgba(0, 0, 0, 0.08);
+  --hs-nav: rgba(245, 245, 247, 0.72);
+  --hs-fill: rgba(0, 0, 0, 0.04);
+  --hs-fill-strong: rgba(0, 0, 0, 0.07);
+  --hs-blue: #0071E3;
+  --hs-mint: #34C759;
+  --hs-amber: #FF9F0A;
+  --hs-coral: #FF3B30;
+  --hs-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+}
+
+.dark, .dark-theme {
+  --hs-bg: #000000;
+  --hs-card: #1C1C1E;
+  --hs-card-hover: #232325;
+  --hs-elevated: #2C2C2E;
+  --hs-text: #F5F5F7;
+  --hs-muted: #98989D;
+  --hs-hairline: rgba(255, 255, 255, 0.08);
+  --hs-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --hs-shadow-hover: 0 10px 36px rgba(0, 0, 0, 0.55);
+  --hs-nav: rgba(22, 22, 23, 0.72);
+  --hs-fill: rgba(255, 255, 255, 0.06);
+  --hs-fill-strong: rgba(255, 255, 255, 0.12);
+}
+
+html, body {
+  background: var(--hs-bg);
+  color: var(--hs-text);
+  font-family: var(--hs-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.radix-themes {
+  --default-font-family: var(--hs-font);
+  --heading-font-family: var(--hs-font);
+  background: var(--hs-bg);
+}
+
+.hs-num { font-variant-numeric: tabular-nums; }
+
+.hs-card {
+  background: var(--hs-card);
+  border: 1px solid var(--hs-hairline);
+  border-radius: 20px;
+  box-shadow: var(--hs-shadow);
+  padding: 24px;
+  transition: all 0.2s ease;
+}
+.hs-card:hover {
+  box-shadow: var(--hs-shadow-hover);
+  transform: translateY(-2px);
+  background: var(--hs-card-hover);
+}
+.hs-card.hs-static:hover { transform: none; }
+
+.hs-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--hs-nav);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hs-hairline);
+}
+
+.hs-segment {
+  background: var(--hs-fill);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.hs-segment a { text-decoration: none !important; }
+.hs-tab {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--hs-text);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.hs-tab:hover { background: var(--hs-fill-strong); }
+.hs-tab-active, .hs-tab-active:hover {
+  background: var(--hs-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.hs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hs-tone-good { color: #248A3D; background: rgba(52, 199, 89, 0.14); }
+.hs-tone-info { color: #0066CC; background: rgba(0, 113, 227, 0.12); }
+.hs-tone-warn { color: #C93400; background: rgba(255, 159, 10, 0.16); }
+.hs-tone-bad  { color: #D70015; background: rgba(255, 59, 48, 0.13); }
+.dark .hs-tone-good, .dark-theme .hs-tone-good { color: #30D158; }
+.dark .hs-tone-info, .dark-theme .hs-tone-info { color: #409CFF; }
+.dark .hs-tone-warn, .dark-theme .hs-tone-warn { color: #FFB340; }
+.dark .hs-tone-bad,  .dark-theme .hs-tone-bad  { color: #FF6961; }
+
+.hs-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+.hs-dot-good { background: var(--hs-mint); }
+.hs-dot-info { background: var(--hs-blue); }
+.hs-dot-warn { background: var(--hs-amber); }
+.hs-dot-bad  { background: var(--hs-coral); box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.15); }
+
+.hs-filter {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--hs-hairline);
+  background: var(--hs-card);
+  color: var(--hs-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hs-filter:hover { background: var(--hs-fill-strong); }
+.hs-filter-active, .hs-filter-active:hover {
+  background: var(--hs-text);
+  color: var(--hs-bg);
+  border-color: transparent;
+}
+
+.hs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.hs-table th {
+  text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--hs-muted); padding: 10px 12px;
+  border-bottom: 1px solid var(--hs-hairline); white-space: nowrap;
+}
+.hs-table td {
+  padding: 11px 12px; border-bottom: 1px solid var(--hs-hairline);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.hs-table tbody tr { transition: background 0.15s ease; }
+.hs-table tbody tr:hover { background: var(--hs-fill); }
+.hs-table tbody tr:last-child td { border-bottom: none; }
+.hs-scroll-x { overflow-x: auto; width: 100%; }
+
+.hs-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 999px; cursor: pointer;
+  color: var(--hs-muted); transition: all 0.2s ease; background: transparent; border: none;
+}
+.hs-icon-btn:hover { background: var(--hs-fill-strong); color: var(--hs-text); }
+.hs-icon-btn.hs-danger:hover { color: var(--hs-coral); background: rgba(255, 59, 48, 0.12); }
+
+.hs-pre {
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.55; white-space: pre; color: var(--hs-text);
+  background: var(--hs-fill); border-radius: 14px; padding: 18px; overflow: auto; max-height: 520px;
+}
+
+.js-plotly-plot .plotly .modebar { display: none !important; }
