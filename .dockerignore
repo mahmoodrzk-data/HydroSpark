@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+.web
+.states
+__pycache__
+*.pyc
+.pytest_cache
+data/*.db
+exports/*
+!exports/.gitkeep
+docs/screenshots

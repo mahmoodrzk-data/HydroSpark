@@ -1,0 +1,11 @@
+# Render Blueprint: deploys the HydroSight Reflex web app on the free plan.
+services:
+  - type: web
+    name: hydrosight
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /ping
+    envVars:
+      - key: REFLEX_SECRET_KEY
+        generateValue: true

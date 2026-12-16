@@ -61,7 +61,26 @@ When it prints `App running at: http://localhost:3000/`, open that link.
 | Strange build errors after upgrading | Delete the generated `.web` folder and run `reflex run` again. |
 | PowerShell blocks `Activate.ps1` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then try again. |
 
-## Deploy to Reflex Cloud (free public URL)
+## Deploy free on Render (recommended)
+
+Reflex Cloud's Free plan does not allow hosting apps, so HydroSight ships a `Dockerfile` and a
+`render.yaml` Blueprint for [Render](https://render.com)'s free tier.
+
+How it works: the Docker build compiles the Reflex frontend once, then the container serves the
+frontend and backend from one small Uvicorn process on `$PORT` (about 85 MB of RAM, well under the
+free 512 MB limit).
+
+1. Commit and push `Dockerfile`, `.dockerignore` and `render.yaml` to GitHub.
+2. Sign up at [render.com](https://render.com) with your GitHub account and allow it to see the HydroSpark repo.
+3. In the Render dashboard click **New → Blueprint**, pick the HydroSpark repo and branch **Main**, then **Apply**.
+   Render reads `render.yaml`, creates a free web service called `hydrosight` and generates `REFLEX_SECRET_KEY`.
+4. The first build takes about 5–10 minutes. Your app is then live at `https://hydrosight-xxxx.onrender.com`.
+
+Every push to Main redeploys automatically. Free services sleep after 15 minutes without visitors, so the
+first visit after a break takes about a minute to wake up; open the link a minute before your demo.
+The SQLite database is rebuilt from the demo data on each deploy or restart.
+
+## Deploy to Reflex Cloud (needs a paid Reflex plan)
 
 You need your own Reflex account, so these steps are done on your computer.
 
@@ -72,9 +91,9 @@ You need your own Reflex account, so these steps are done on your computer.
    ```
 3. Deploy from the project folder:
    ```powershell
-   reflex deploy --project-name hydrosight
+   reflex deploy --app-name hydrosight
    ```
-   Accept the suggested app name (or type `hydrosight`) and pick a region close to Malaysia, such as Singapore, if asked.
+   Then pick a region close to Malaysia if asked (`reflex cloud regions` lists them).
 4. When it finishes it prints the live URL (something like `https://hydrosight-xxxx.reflex.run`).
    Open the Reflex Cloud dashboard to see logs and redeploy later with the same `reflex deploy` command.
 
