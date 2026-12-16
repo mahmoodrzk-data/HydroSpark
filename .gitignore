@@ -1,3 +1,6 @@
+.web
+.states
+*.db
 # Python
 __pycache__/
 *.py[cod]
@@ -22,3 +25,9 @@ data/*.db-journal
 .idea/
 .DS_Store
 Thumbs.db
+
+# Reflex web UI (generated build/runtime folders)
+.web/
+.states/
+assets/external/
+reflex.lock/

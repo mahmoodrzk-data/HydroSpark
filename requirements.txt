@@ -1,6 +1,8 @@
 # HydroSight - Python 3.10 or newer
 # Core backend (src/) and the CLI use only the Python standard library.
+# The packages below are only for the Streamlit dashboard, Reflex web UI and tests.
 streamlit>=1.50
 pandas>=2.0
 plotly>=6.0
 pytest>=8.0
+reflex>=0.12,<0.13   # Apple-style web UI (reflex_ui/)
