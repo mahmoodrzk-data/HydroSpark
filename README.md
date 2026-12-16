@@ -7,7 +7,7 @@ Built for **SIM2011 Structured Programming** (Option A: River Quality & Industri
 | | |
 |---|---|
 | **Rivers** | Sungai Way, Sungai Penchala, Sungai Selangor, Sungai Kinta |
-| **Interfaces** | Menu-driven CLI (`cli_app.py`) and a Streamlit web dashboard (`streamlit_app.py`) |
+| **Interfaces** | Menu-driven CLI (`cli_app.py`), a Streamlit web dashboard (`streamlit_app.py`) and an Apple-style Reflex web app (`reflex_ui/`) |
 | **Storage** | SQLite (`sqlite3`), 4 normalised tables with primary and foreign keys |
 | **Analytics** | WQI and DOE class, mean, median, standard deviation, linear-regression trends, threshold alerts, z-score outliers, rankings, multi-filter search |
 | **Reports** | `.txt` executive summary and 4 `.csv` datasets in `exports/` |
@@ -39,13 +39,14 @@ HydroSight answers these questions from a single database.
 
 ## 2. Architecture
 
-The project uses an **n-tier (layered) design**. Both user interfaces are thin layers on top of the same backend modules, so the CLI and the dashboard always show the same numbers.
+The project uses an **n-tier (layered) design**. All three user interfaces are thin layers on top of the same backend modules, so the CLI and both web apps always show the same numbers.
 
 ```mermaid
 flowchart TB
     subgraph UI["Presentation layer"]
         CLI["cli_app.py<br/>menu-driven CLI"]
         WEB["streamlit_app.py<br/>web dashboard"]
+        RX["reflex_ui/<br/>Apple-style web app"]
     end
     subgraph LOGIC["Business logic layer (src/)"]
         VAL["validators.py<br/>input rules and custom errors"]
@@ -61,6 +62,7 @@ flowchart TB
     end
     CLI --> VAL & ANA & REP & DBPY
     WEB --> ANA & REP & DBPY
+    RX --> ANA & REP & DBPY
     DBPY --> VAL
     REP --> ANA
     REP --> EXP
@@ -75,6 +77,14 @@ flowchart TB
 hydrosight/
 ├── cli_app.py                 # Menu-driven command line interface
 ├── streamlit_app.py           # Streamlit web dashboard (6 pages)
+├── rxconfig.py                # Reflex configuration (app package: reflex_ui)
+├── reflex_ui/                 # Apple-style Reflex web app (4 pages)
+│   ├── reflex_ui.py           # App entry point and routes
+│   ├── state.py               # rx.State: event handlers calling src/
+│   ├── services.py            # Pure-Python bridge to src/ + Plotly chart builders
+│   ├── components.py          # Bento cards, frosted nav bar, pills, tables
+│   └── pages.py               # Overview, Analytics, Data Records, Export Reports
+├── assets/hydrosight.css      # Design tokens for light and dark mode
 ├── src/
 │   ├── config.py              # Paths, allowed categories, NWQS thresholds, WQI classes
 │   ├── validators.py          # Validation functions and custom exceptions
@@ -84,7 +94,8 @@ hydrosight/
 │   └── seed_data.py           # Realistic demo data for 4 Malaysian rivers
 ├── tests/
 │   ├── test_core.py           # Backend tests: CRUD, validation, analytics, reports
-│   └── test_streamlit_app.py  # Dashboard tests (every page + a CRUD form)
+│   ├── test_streamlit_app.py  # Dashboard tests (every page + a CRUD form)
+│   └── test_reflex_ui.py      # Reflex service-layer tests
 ├── tools/build_function_dictionary.py
 ├── docs/FUNCTION_DICTIONARY.md  # Every function, its parameters, return type and purpose
 ├── data/                      # SQLite database (auto-created, git-ignored)
@@ -204,6 +215,9 @@ python cli_app.py
 # Web dashboard (opens http://localhost:8501)
 streamlit run streamlit_app.py
 
+# Apple-style Reflex web app (opens http://localhost:3000)
+reflex run
+
 # Automated tests
 python -m pytest -v
 ```
@@ -241,6 +255,21 @@ Every prompt loops until the input is valid. Typing **`q`** at any prompt cancel
 6. **Reports**: executive summary preview, one-click TXT and CSV downloads, and saving to `exports/`.
 
 > The station map loads its background tiles from the internet. Everything else in the app works offline.
+
+### Reflex web app (Apple-style UI)
+
+`reflex_ui/` is a second web front end built with [Reflex](https://reflex.dev). It imports the same `src/` modules, so the CLI, Streamlit dashboard and Reflex app all share one backend and one database.
+
+![HydroSight Reflex overview](docs/screenshots/overview.png)
+
+| Page | What it does | Backend functions used |
+|------|--------------|------------------------|
+| Overview | 4 KPI cards, spline WQI trend per river, active alerts, incident sources | `analytics.dashboard_kpis`, `monthly_averages`, `detect_anomalies`, `incident_frequency` |
+| Analytics | River pills, station, parameter and date filters; stats, trend, rankings, river summary, hotspots | `analytics.filter_readings`, `summary_statistics`, `trend_analysis`, `station_rankings`, `river_summary`, `peak_pollution_sites` |
+| Data Records | Searchable table, create/edit dialogs, delete confirmation, toast messages | `database.create_/get_/update_/delete_reading` and `_incident`, `validators` (via the database layer) |
+| Export Reports | One-click TXT/CSV downloads, also saved to `exports/` | `reports.export_text_summary`, `export_csv`, `export_all_reports` |
+
+Light mode is the default; the moon/sun button switches to dark mode. Setup, troubleshooting and Reflex Cloud deployment are in [docs/REFLEX_UI.md](docs/REFLEX_UI.md).
 
 ---
 
